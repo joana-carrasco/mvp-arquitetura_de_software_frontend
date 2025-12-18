@@ -1,0 +1,111 @@
+Conselho do Ano – Equilíbrio e Terapia
+
+Este repositório contém o frontend do projeto "Conselho do Ano – Equilíbrio e Terapia", desenvolvido como MVP da disciplina Arquitetura de Software da Pós-graduação em Engenharia de Software (PUC-Rio).
+
+O frontend é uma aplicação estática, responsável exclusivamente pela interface com o usuário, consumo da API REST e exibição dos resultados gerados pelo backend.
+
+Tecnologias Utilizadas
+
+ - HTML5
+
+ - CSS3
+
+ - JavaScript (ES6)
+
+ - Fetch API
+
+ - Nginx (Execução - Docker)
+
+Não são utilizados frameworks ou bibliotecas externas no frontend, mantendo a solução simples.
+
+Funcionalidades
+
+O frontend oferece as seguintes funcionalidades:
+
+ - Tela inicial de navegação
+
+ - Geração do Conselho do Ano a partir da data de nascimento e do ano desejado
+
+ - Exibição do arcano, texto do conselho e imagem correspondente
+
+ - Consulta ao histórico de conselhos gerados
+
+ - Consulta ao horóscopo diário, consumindo API externa via backend
+
+ - Cadastro opcional de consulentes
+
+ - Todas as funcionalidades são executadas por meio de chamadas HTTP à API REST.
+
+Estrutura do Projeto
+
+conselho-do-ano-frontend/
+├── index.html
+├── conselho_ano.html
+├── horoscopo.html
+├── script.js
+├── config.js
+├── style.css
+├── nginx.conf
+├── Dockerfile
+├── imagens/
+└── README.md
+
+index.html: página inicial do sistema
+
+conselho_ano.html: tela de geração do conselho
+
+horoscopo.html: tela de consulta de horóscopo
+
+script.js: lógica de interação e consumo da API
+
+config.js: configuração da URL base da API (Docker Compose)
+
+style.css: estilos da aplicação
+
+nginx.conf: proxy para encaminhar /api para o backend no Docker
+
+Dockerfile: build da imagem do frontend
+
+imagens/: imagens dos arcanos
+
+Comunicação com o Backend
+
+O frontend consome a API REST exposta pelo backend por meio da Fetch API.
+
+A URL base da API é definida dinamicamente utilizando:
+
+ - javascript
+
+ - const API_URL = window.API_URL || window.location.origin;
+
+No Docker Compose, o arquivo config.js define:
+
+window.API_URL = "/api";
+
+Com isso, o Nginx encaminha as chamadas /api/* para o backend dentro da rede do Docker, sem depender de localhost:5000 no navegador.
+
+Execução do Frontend
+
+1 - Execução completa via Docker Compose
+
+A execução via Docker Compose é feita a partir da pasta que contém os dois repositórios (frontend e backend) e o arquivo docker-compose.yml.
+
+Subir a aplicação completa:
+
+docker compose build
+docker compose up
+
+Acessos:
+
+Frontend: http://localhost:8080
+
+Backend (Swagger): http://localhost:5000/openapi
+
+2 - Execução local
+
+O frontend também pode ser executado abrindo o index.html diretamente no navegador:
+
+python -m http.server
+
+Neste modo, o backend deve estar rodando separadamente.
+

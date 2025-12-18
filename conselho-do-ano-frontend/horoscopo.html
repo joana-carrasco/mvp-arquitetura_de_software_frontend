@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Equilíbrio e Terapia - Horóscopo Diário</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="pagina-horoscopo">
+
+    <h1 id="titulo">Equilíbrio e Terapia</h1>
+    <h2 id="subtitulo">Horóscopo Diário</h2>
+
+    <p id="frase-destaque">✨ Veja qual a energia que está guiando o seu dia ✨</p>
+
+    <div class="formulario">
+
+        <label for="aniversario">Digite sua data de nascimento:</label><br>
+        <input
+            type="text"
+            id="aniversario"
+            placeholder="Ex: 23/06/1985"
+            oninput="aplicarMascaraData(event)"
+        >
+        <br><br>
+
+        <button type="button" onclick="gerarHoroscopo()">Gerar Horóscopo Diário</button>
+        <button type="button" onclick="limparCamposHoroscopo()">Limpar</button>
+
+        <button type="button" onclick="window.location.href='index.html'">
+            Voltar para a Home
+        </button>
+
+    </div>
+
+    <div id="resultado"></div>
+
+    <footer id="rodape">
+        Projeto criado por Joana Carrasco - Pós-graduação Engenharia de Software - PUC-RJ
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

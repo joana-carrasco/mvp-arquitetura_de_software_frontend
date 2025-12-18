@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Equilíbrio e Terapia - Conselho do Ano</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1 id="titulo">Equilíbrio e Terapia</h1>
+    <h2 id="subtitulo">Conselho do Ano</h2>
+
+    <p id="frase-destaque">✨ Descubra qual será a energia vai guiar o seu próximo ano ✨</p>
+
+    <div class="formulario">
+
+        <label for="ano">Para qual ano você deseja o conselho?</label><br>
+        <input type="text" id="ano" placeholder="Ex: 2025"><br><br>
+
+        <label for="aniversario">Digite sua data de nascimento:</label><br>
+        <input
+            type="text"
+            id="aniversario"
+            placeholder="Ex: 23/06/1985"
+            oninput="aplicarMascaraData(event)"
+        >
+        <br><br>
+
+        <button type="button" onclick="gerarConselho()">Gerar Conselho do Ano</button>
+        <button type="button" onclick="limparCamposConselho()">Limpar</button>
+
+        <button type="button" onclick="window.location.href='index.html'">
+            Voltar para a Home
+        </button>
+    </div>
+
+    <div id="resultado"></div>
+
+    <div id="chamada-cadastro" style="display: none;">
+        <div class="mensagem-convite">
+            Você gostou do seu conselho?<br>
+            Para receber mais novidades e orientações da Equilíbrio e Terapia,
+            <a href="#" onclick="mostrarFormularioCadastro()">clique aqui</a>.
+        </div>
+    </div>
+
+    <footer id="rodape">
+        Projeto criado por Joana Carrasco - Pós-graduação Engenharia de Software - PUC - RJ <br>
+        <a href="#" onclick="abrirHistorico()">Ver histórico de conselhos</a>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+
+    <div id="modalCadastro" class="modal-overlay" style="display: none;">
+      <div class="modal-conteudo">
+        <button class="fechar" onclick="fecharModal()">×</button>
+        <h3>Cadastre seu e-mail</h3>
+        <input type="text" id="nome" placeholder="Nome completo"><br><br>
+        <input type="email" id="email" placeholder="Seu e-mail"><br><br>
+        <button onclick="cadastrarUsuario()">Cadastrar</button>
+        <p id="mensagemCadastro" style="margin-top: 10px;"></p>
+      </div>
+    </div>
+
+</body>
+</html>
